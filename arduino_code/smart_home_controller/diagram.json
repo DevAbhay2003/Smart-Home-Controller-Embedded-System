@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "author": "Abhishek Basu",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -20,
+      "left": 330,
+      "attrs": {
+        "delayTime": "5"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 140,
+      "left": 330,
+      "attrs": {
+        "lux": "500"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 290,
+      "left": 330,
+      "attrs": {
+        "temperature": "25",
+        "humidity": "50"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 380,
+      "left": 20,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "lightLed",
+      "top": 100,
+      "left": 600,
+      "attrs": {
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "lightRes",
+      "top": 100,
+      "left": 520,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fanLed",
+      "top": 170,
+      "left": 600,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "fanRes",
+      "top": 170,
+      "left": 520,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 250,
+      "left": 600,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "redLed",
+      "top": 330,
+      "left": 600,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "redRes",
+      "top": 330,
+      "left": 520,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "greenLed",
+      "top": 410,
+      "left": 600,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "greenRes",
+      "top": 410,
+      "left": 520,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "lightSwitch",
+      "top": 490,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "fanSwitch",
+      "top": 550,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "securitySwitch",
+      "top": 610,
+      "left": 330,
+      "attrs": {}
+    }
+  ],
+
+  "connections": [
+
+    [
+      "pir1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pir1:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "pir1:OUT",
+      "uno:2",
+      "green",
+      []
+    ],
+
+    [
+      "ldr1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "ldr1:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr1:AO",
+      "uno:A0",
+      "green",
+      []
+    ],
+
+    [
+      "dht1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "dht1:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "uno:4",
+      "green",
+      []
+    ],
+
+    [
+      "lcd1:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd1:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "lcd1:SCL",
+      "uno:A5",
+      "green",
+      []
+    ],
+
+    [
+      "uno:5",
+      "lightRes:1",
+      "green",
+      []
+    ],
+    [
+      "lightRes:2",
+      "lightLed:A",
+      "green",
+      []
+    ],
+    [
+      "lightLed:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+
+    [
+      "uno:6",
+      "fanRes:1",
+      "green",
+      []
+    ],
+    [
+      "fanRes:2",
+      "fanLed:A",
+      "green",
+      []
+    ],
+    [
+      "fanLed:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+
+    [
+      "buzzer1:1",
+      "uno:7",
+      "green",
+      []
+    ],
+    [
+      "buzzer1:2",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+
+    [
+      "uno:8",
+      "redRes:1",
+      "green",
+      []
+    ],
+    [
+      "redRes:2",
+      "redLed:A",
+      "green",
+      []
+    ],
+    [
+      "redLed:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+
+    [
+      "uno:9",
+      "greenRes:1",
+      "green",
+      []
+    ],
+    [
+      "greenRes:2",
+      "greenLed:A",
+      "green",
+      []
+    ],
+    [
+      "greenLed:C",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+
+    [
+      "lightSwitch:1",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lightSwitch:2",
+      "uno:10",
+      "green",
+      []
+    ],
+
+    [
+      "fanSwitch:1",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "fanSwitch:2",
+      "uno:11",
+      "green",
+      []
+    ],
+
+    [
+      "securitySwitch:1",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "securitySwitch:2",
+      "uno:12",
+      "green",
+      []
+    ]
+  ]
+}
